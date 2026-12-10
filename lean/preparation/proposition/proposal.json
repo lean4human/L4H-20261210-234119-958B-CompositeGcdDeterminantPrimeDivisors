@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, define\n\n$$a(n)=\\det\\!\\bigl[\\gcd(i-j,n)\\bigr]_{1\\le i,j\\le n}.$$",
+      "id": "determinant-definition",
+      "lean_fragment": "      (q : ℤ) ∣ Matrix.det\n        ((fun i j => (Int.gcd (((i.val : ℤ) + 1) - ((j.val : ℤ) + 1)) (n : ℤ) : ℤ)) :\n          Matrix (Fin n) (Fin n) ℤ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ is a composite positive integer, equivalently $n\\ge4$ and $n$ is not prime.",
+      "id": "composite-index-domain",
+      "lean_fragment": "∀ (n : ℕ), 4 ≤ n → ¬ Nat.Prime n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every composite $n$, every prime $q$ dividing $a(n)$ satisfies $q<n$.",
+      "id": "prime-divisor-bound",
+      "lean_fragment": "∀ (n : ℕ), 4 ≤ n → ¬ Nat.Prime n →\n    ∀ (q : ℕ), Nat.Prime q →\n      (q : ℤ) ∣ Matrix.det\n        ((fun i j => (Int.gcd (((i.val : ℤ) + 1) - ((j.val : ℤ) + 1)) (n : ℤ) : ℤ)) :\n          Matrix (Fin n) (Fin n) ℤ) →\n      q < n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-892fbbde323185f570c97216e04ea25fcc01a30d",
+  "reading": {
+    "en": {
+      "contribution": "The target states the prime-divisor bound for all composite orders, with integer entries, integer divisibility and a strict comparison. The fixed Trureturing result proves the full bound.",
+      "credit": "Zhi-Wei Sun posed the second conjecture in OEIS entry A228884 on 6 September 2013. The Trureturing project supplies the Lean proof of this conjecture.",
+      "motivation": "The conjecture limits the prime divisors of the determinant of a greatest common divisor circulant matrix at every composite order.",
+      "statement": "For a positive integer $n$, define\n\n$$a(n)=\\det\\!\\bigl[\\gcd(i-j,n)\\bigr]_{1\\le i,j\\le n}.$$\n\nProve that for every composite $n$, every prime $q$ dividing $a(n)$ satisfies $q<n$.",
+      "title": "Prime divisors of the gcd determinant at composite indices"
+    },
+    "zh": {
+      "contribution": "形式化目标覆盖所有合数阶，矩阵元素与整除关系均在整数中理解，结论是素因子严格小于阶数。Trureturing 的固定声明证明了这一结论。",
+      "credit": "孙智伟于 2013 年 9 月 6 日在 OEIS 条目 A228884 中提出第二项猜想。Trureturing 项目提供该项猜想的 Lean 证明。",
+      "motivation": "这项猜想限制了合数阶最大公约数循环矩阵的行列式可能含有的素因子。",
+      "statement": "对正整数 $n$，定义\n\n$$a(n)=\\det\\!\\bigl[\\gcd(i-j,n)\\bigr]_{1\\le i,j\\le n}.$$\n\n证明对每个合数 $n$，任一整除 $a(n)$ 的素数 $q$ 都满足 $q<n$。",
+      "title": "合数指标处最大公约数行列式的素因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-234119-958B-CompositeGcdDeterminantPrimeDivisors",
+  "review_scope": {
+    "boundary_cases": "The lower bound and nonprimality admit the first composite index four and every subsequent positive composite index. The original sequence at index one is also recorded in the source.",
+    "correspondence": {
+      "conclusion": "The chosen prime is strictly smaller than the composite order. The target asserts the bound for every eligible order and prime.",
+      "correspondence": "Finite indices shifted by one give the source labels. Integer subtraction, integer determinant and the natural prime cast implement the source operations and relations in their original direction.",
+      "definitions": "The entry name and Mathematica program specify a square matrix of the given order, with one-based indices and the gcd of the signed index difference and the order as each entry.",
+      "hypotheses": "The index is a positive composite integer. The divisor is a positive prime whose integer image divides the determinant in the integers.",
+      "reviewer": "site-review-VnvMyzHOsWKAu5sPyxREWuHmmpY1kewf90j5wf3zCwY",
+      "scope": "The target covers the complete second conjecture of the original entry. Positivity and the full totient divisibility question belong to its separately stated first conjecture.",
+      "source_statement": "The second conjecture in OEIS A228884 says that for any composite number, every prime divisor of its determinant sequence value is smaller than that number."
+    },
+    "dependencies": "The target imports Mathlib for gcd, natural primality and finite square matrix determinants. The later proof uses the fixed Trureturing declaration for the same statement.",
+    "domains": "The index and candidate prime are natural numbers. Matrix entries and both operands of the divisibility relation are integers.",
+    "nonvacuity": "The original sequence records one hundred twenty-eight at index four, giving an eligible index and an actual prime divisor, two.",
+    "preparer": "site-publication-892fbbde323185f570c97216e04ea25fcc01a30d",
+    "reviewer": "site-review-VnvMyzHOsWKAu5sPyxREWuHmmpY1kewf90j5wf3zCwY",
+    "source_sha256": "a7a01b4a94b78cb0fedf9303140cabd32f501fc295622901bf4f3c9346ab570d",
+    "target_digest": "77c391aca35f76c941752cd05d750b5b413eb263079ce66912ec73e9131e32f2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "OEIS A228884, COMMENTS, conjecture (ii). The matrix is specified in NAME and the Mathematica program.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed clause (ii) in OEIS A228884. The Trureturing project supplies a Lean proof of clause (ii).",
+    "revision": "892fbbde323185f570c97216e04ea25fcc01a30d",
+    "sha256": "a7a01b4a94b78cb0fedf9303140cabd32f501fc295622901bf4f3c9346ab570d"
+  },
+  "source_digest": "a7a01b4a94b78cb0fedf9303140cabd32f501fc295622901bf4f3c9346ab570d",
+  "sources": {
+    "README.md": {
+      "sha256": "a7a01b4a94b78cb0fedf9303140cabd32f501fc295622901bf4f3c9346ab570d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 4 ≤ n → ¬ Nat.Prime n →\n    ∀ (q : ℕ), Nat.Prime q →\n      (q : ℤ) ∣ Matrix.det\n        ((fun i j => (Int.gcd (((i.val : ℤ) + 1) - ((j.val : ℤ) + 1)) (n : ℤ) : ℤ)) :\n          Matrix (Fin n) (Fin n) ℤ) →\n      q < n\n",
+    "state": "preparing",
+    "target_digest": "77c391aca35f76c941752cd05d750b5b413eb263079ce66912ec73e9131e32f2"
+  },
+  "target_id": "proposition"
+}

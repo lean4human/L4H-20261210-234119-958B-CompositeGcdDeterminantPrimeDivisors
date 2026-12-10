@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal labels give the order on the diagonal. A smaller row label gives a negative difference, whose gcd is interpreted using the usual nonnegative convention.",
+      "clause": "determinant-definition",
+      "conclusion": "The function applied in the divisibility premise is the determinant of the full square integer matrix specified by the source program.",
+      "definitions": "Each finite label is shifted by one. Subtraction is over the integers before taking the gcd with the order, and the natural gcd is cast to an integer entry.",
+      "dependencies": "Mathlib provides integer greatest common divisors and determinants of finite square matrices. The definition uses the entries and index range given in the original source.",
+      "hypotheses": "The sequence is defined for positive orders in the statement. The bound uses its value at each positive composite order supplied by the outer hypotheses.",
+      "nonvacuity": "The source lists the determinant at order four as one hundred twenty-eight, which gives an admissible order, a square matrix and an integer value.",
+      "quantifiers": "For each admitted order, both row and column labels independently range over every element of the finite index type of that order.",
+      "scope_and_credit": "The sequence is specified in the name and the Mathematica program of the entry attributed to Zhi-Wei Sun. The Lean finite index type implements those same ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero, one, two and three fail the lower bound. Larger prime indices fail the nonprimality premise. Four is the first admissible index.",
+      "clause": "composite-index-domain",
+      "conclusion": "The outer domain is exactly the set of indices for which the OEIS claim asserts the prime-divisor bound.",
+      "definitions": "A positive composite integer is a positive nonprime integer above one. Because two and three are prime, the lower bound can be stated as at least four.",
+      "dependencies": "The equivalence uses the standard definition of a positive composite integer and the primality of two and three.",
+      "hypotheses": "The two arrows impose the lower bound of four and the negation of natural primality before any requirement on a divisor is considered.",
+      "nonvacuity": "Four meets the lower bound and is composite, and every larger positive composite index is admitted by the same two hypotheses.",
+      "quantifiers": "The outer universal binder ranges over natural indices and makes the rest of the proposition conditional on the two requirements for a composite index.",
+      "scope_and_credit": "Sun limits this second conjecture to composite indices. The publication preserves that domain for the original attribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest candidate prime is two. Both strict comparison and integer divisibility have their ordinary meanings, including the usual divisibility convention for zero.",
+      "clause": "prime-divisor-bound",
+      "conclusion": "The order must strictly exceed the prime divisor, exactly the comparison described by the words smaller than in the OEIS entry.",
+      "definitions": "Natural primality selects positive primes. The candidate is cast to the integers for divisibility of the integer determinant.",
+      "dependencies": "The claim depends on the integer matrix determinant, natural primality and integer divisibility. Each appears explicitly in the Lean target.",
+      "hypotheses": "The candidate must be prime and its integer image must divide the determinant at the chosen composite index. Both premises precede the conclusion.",
+      "nonvacuity": "At the first composite index four the sequence lists one hundred twenty-eight, and the prime two divides that determinant.",
+      "quantifiers": "After an arbitrary composite order is fixed, the statement universally quantifies the natural number serving as a candidate prime divisor.",
+      "scope_and_credit": "Zhi-Wei Sun posed the second conjecture in the 2013 OEIS entry. The fixed Trureturing result proves this whole conjecture. The first conjecture contains separate questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2ecd21b1ca05b63ac031d4a23db412c0d2e548674ce1cd514be9531902fbfe36",
+  "repository": "lean4human/L4H-20261210-234119-958B-CompositeGcdDeterminantPrimeDivisors",
+  "reviewer_operation": "site-review-VnvMyzHOsWKAu5sPyxREWuHmmpY1kewf90j5wf3zCwY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent source is the second conjecture in Zhi-Wei Sun’s OEIS entry A228884. The entry name and its Mathematica program fix the determinant. The frozen manuscript and Lean target preserve both finite index ranges, the signed gcd input, the integer determinant, every composite index, every prime integer divisor and the strict comparison with the index. The first conjecture supplies two separately stated mathematical obligations, leaving the second conjecture with exactly the premises recorded here.",
+  "source_digest": "a7a01b4a94b78cb0fedf9303140cabd32f501fc295622901bf4f3c9346ab570d",
+  "target_id": "proposition"
+}
