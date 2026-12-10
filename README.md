@@ -1,3 +1,23 @@
+# Prime divisors of the gcd determinant at composite indices
+
+## Original statement
+
+For a positive integer $n$, define
+
+$$a(n)=\det\!\bigl[\gcd(i-j,n)\bigr]_{1\le i,j\le n}.$$
+
+Prove that for every composite $n$, every prime $q$ dividing $a(n)$ satisfies $q<n$.
+
+## Source or original work
+
+Zhi-Wei Sun, OEIS A228884 (6 September 2013), COMMENTS, conjecture (ii).
+
+## Definitions and assumptions
+
+The index $n$ is a composite positive integer, equivalently $n\ge4$ and $n$ is not prime. The divisor $q$ is a positive prime and divisibility is in $\mathbb{Z}$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
