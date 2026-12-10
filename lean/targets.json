@@ -24,6 +24,30 @@
           "value": "这一界限制了任意合数阶的最大公约数循环矩阵行列式可能含有的素因子。证明把行列式归约到素数幂阶的因子，并控制这些因子的素因子。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound and nonprimality admit the first composite index four and every subsequent positive composite index. The original sequence at index one is also recorded in the source.",
+        "correspondence": {
+          "conclusion": "The chosen prime is strictly smaller than the composite order. The target asserts the bound for every eligible order and prime.",
+          "correspondence": "Finite indices shifted by one give the source labels. Integer subtraction, integer determinant and the natural prime cast implement the source operations and relations in their original direction.",
+          "definitions": "The entry name and Mathematica program specify a square matrix of the given order, with one-based indices and the gcd of the signed index difference and the order as each entry.",
+          "hypotheses": "The index is a positive composite integer. The divisor is a positive prime whose integer image divides the determinant in the integers.",
+          "reviewer": "site-review-VnvMyzHOsWKAu5sPyxREWuHmmpY1kewf90j5wf3zCwY",
+          "scope": "The target covers the complete second conjecture of the original entry. Positivity and the full totient divisibility question belong to its separately stated first conjecture.",
+          "source_statement": "The second conjecture in OEIS A228884 says that for any composite number, every prime divisor of its determinant sequence value is smaller than that number."
+        },
+        "dependencies": "The target imports Mathlib for gcd, natural primality and finite square matrix determinants. The later proof uses the fixed Trureturing declaration for the same statement.",
+        "domains": "The index and candidate prime are natural numbers. Matrix entries and both operands of the divisibility relation are integers.",
+        "evidence": {
+          "audit_sha256": "aef7c7be4cfc273b74812a96f54d763c87a435e936a18499abfba06551f58a18",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2ecd21b1ca05b63ac031d4a23db412c0d2e548674ce1cd514be9531902fbfe36"
+        },
+        "nonvacuity": "The original sequence records one hundred twenty-eight at index four, giving an eligible index and an actual prime divisor, two.",
+        "preparer": "site-publication-892fbbde323185f570c97216e04ea25fcc01a30d",
+        "reviewer": "site-review-VnvMyzHOsWKAu5sPyxREWuHmmpY1kewf90j5wf3zCwY",
+        "source_sha256": "a7a01b4a94b78cb0fedf9303140cabd32f501fc295622901bf4f3c9346ab570d",
+        "target_digest": "77c391aca35f76c941752cd05d750b5b413eb263079ce66912ec73e9131e32f2"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "892fbbde323185f570c97216e04ea25fcc01a30d",
         "sha256": "a7a01b4a94b78cb0fedf9303140cabd32f501fc295622901bf4f3c9346ab570d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "77c391aca35f76c941752cd05d750b5b413eb263079ce66912ec73e9131e32f2"
     }
   }
